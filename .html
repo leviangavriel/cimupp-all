@@ -1,0 +1,533 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Cimuppp All | Sejak 24 Desember 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pastelPink: '#ffd6e0',
+                        softRose: '#ff8fab',
+                        deepRose: '#fb6f92',
+                        peachCream: '#ffe5d9',
+                        warmCream: '#fff8f0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Background gradien pastel yang lembut */
+        body {
+            background: linear-gradient(135deg, #fff8f0 0%, #ffe5d9 50%, #ffd6e0 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            color: #4a3b42;
+        }
+
+        /* Animasi Hati Melayang di Latar Belakang */
+        .floating-hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 143, 171, 0.35);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Efek Kartu Flip 3D untuk Gombalan */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(251, 111, 146, 0.15);
+        }
+
+        .flip-card-front {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #ffd6e0;
+            backdrop-filter: blur(8px);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #ff8fab 0%, #fb6f92 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid #fff;
+        }
+
+        /* Animasi Hujan Hati (Confetti) */
+        .confetti-heart {
+            position: fixed;
+            top: -30px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fallDown linear forwards;
+        }
+
+        @keyframes fallDown {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi Fade In Halus */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Pulse Halus untuk Ikon Hati */
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-softRose selection:text-white">
+
+    <!-- Background Hati Melayang -->
+    <div class="floating-hearts-bg" id="bgHearts"></div>
+
+    <!-- Container Utama -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+        <!-- 1. HERO SECTION -->
+        <header class="text-center space-y-6 pt-4 sm:pt-8">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-pastelPink shadow-sm text-deepRose text-sm font-semibold">
+                <i class="fa-solid fa-heart heartbeat"></i>
+                <span>Sejak 24 Desember 2026</span>
+                <i class="fa-solid fa-heart heartbeat"></i>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-[#4a3b42] leading-tight">
+                Hai, <span class="text-deepRose italic">cimuppp all</span> 🤍
+            </h1>
+            
+            <p class="text-base sm:text-lg text-[#6d5962] max-w-xl mx-auto leading-relaxed">
+                Website kecil ini dibuat khusus buat kamu. Terima kasih sudah hadir, menemani hari-hariku, dan jadi alasan senyumku sejak tanggal 24 Desember 2026.
+            </p>
+
+            <!-- Tombol Kirim Peluk / Hati di Hero -->
+            <div class="pt-4">
+                <button id="hugBtnHero" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-softRose to-deepRose text-white font-bold shadow-lg shadow-softRose/40 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300">
+                    <i class="fa-solid fa-hands-holding-child text-lg group-hover:rotate-12 transition-transform"></i>
+                    <span>Kirim Peluk & Hati</span>
+                    <i class="fa-solid fa-heart text-white/90 heartbeat"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. LIVE TIMER (COUNTER WAKTU NYATA) -->
+        <section class="fade-in-section">
+            <div class="bg-white/75 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-white shadow-xl shadow-pastelPink/50 text-center">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#4a3b42] mb-2">Sudah Berapa Lama Kita Bersama?</h2>
+                <p class="text-sm text-[#7d6872] mb-8">Setiap detik bareng kamu adalah waktu terbaikku ✨</p>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="bg-gradient-to-b from-white to-peachCream/60 rounded-2xl p-4 sm:p-6 border border-pastelPink/60 shadow-sm">
+                        <div id="days" class="text-3xl sm:text-5xl font-bold text-deepRose font-serif">0</div>
+                        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#6d5962] mt-2">Hari</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-white to-peachCream/60 rounded-2xl p-4 sm:p-6 border border-pastelPink/60 shadow-sm">
+                        <div id="hours" class="text-3xl sm:text-5xl font-bold text-deepRose font-serif">00</div>
+                        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#6d5962] mt-2">Jam</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-white to-peachCream/60 rounded-2xl p-4 sm:p-6 border border-pastelPink/60 shadow-sm">
+                        <div id="minutes" class="text-3xl sm:text-5xl font-bold text-deepRose font-serif">00</div>
+                        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#6d5962] mt-2">Menit</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-white to-peachCream/60 rounded-2xl p-4 sm:p-6 border border-pastelPink/60 shadow-sm">
+                        <div id="seconds" class="text-3xl sm:text-5xl font-bold text-deepRose font-serif">00</div>
+                        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#6d5962] mt-2">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BAGIAN KATA SEMANGAT -->
+        <section class="fade-in-section">
+            <div class="bg-gradient-to-br from-white/90 to-pastelPink/30 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-white shadow-xl shadow-pastelPink/40 text-center relative overflow-hidden">
+                <div class="absolute -top-6 -right-6 text-pastelPink/40 text-8xl pointer-events-none">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                
+                <span class="inline-block px-3 py-1 rounded-full bg-peachCream text-deepRose text-xs font-bold uppercase tracking-wider mb-3">
+                    Pengingat Hari Ini
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#4a3b42] mb-6">Kata Semangat Untukmu</h2>
+                
+                <div class="min-h-[120px] flex items-center justify-center px-4 py-6 rounded-2xl bg-white/80 border border-pastelPink/50 shadow-inner mb-6">
+                    <p id="quoteText" class="text-base sm:text-xl font-medium text-[#5a4650] italic leading-relaxed transition-opacity duration-300">
+                        "Semangat ya hari ini, cimuppp all! Apa pun yang lagi kamu kerjain sekarang, aku yakin kamu pasti bisa. Jangan lupa istirahat dan minum air putih yang cukup!"
+                    </p>
+                </div>
+
+                <button id="newQuoteBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-deepRose border-2 border-softRose font-bold shadow-sm hover:bg-softRose hover:text-white transition-all duration-300 active:scale-95">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>Ambil Semangat Baru</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. BAGIAN KATA ROMANTIS & GOMBAL (KARTU FLIP INTERAKTIF) -->
+        <section class="fade-in-section space-y-6">
+            <div class="text-center space-y-2">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#4a3b42]">Kata Romantis & Gombal</h2>
+                <p class="text-sm sm:text-base text-[#7d6872]">Klik kartu di bawah ini buat buka pesan rahasianya! 👇</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu 1 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-peachCream flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #1</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Tahu nggak bedanya kamu sama WiFi? Kalau WiFi nyambungin aku ke internet, kalau kamu nyambungin aku ke masa depan yang bahagia."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-pastelPink/60 flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #2</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-sparkles text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Kalau aku jadi bintang, aku nggak mau bersinar paling terang. Aku cukup jadi satu-satunya yang selalu nemenin malamnya cimuppp all."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-peachCream flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #3</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart-pulse text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Sejak 24 Desember 2026, kopi pahit pun rasanya jadi manis tiap kali aku minum sambil mikirin senyum kamu."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-pastelPink/60 flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #4</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-face-kiss-wink-heart text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Kamu itu kayak lagu favorit yang nggak pernah bikin bosen walau diputar di kepala aku ribuan kali sehari."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 5 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-peachCream flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #5</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-location-dot text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Nggak butuh Google Maps buat nyari tempat pulang, soalnya rumah paling nyaman itu ya di samping kamu."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 6 -->
+                <div class="flip-card h-56" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="w-12 h-12 rounded-full bg-pastelPink/60 flex items-center justify-center text-deepRose text-xl mb-3">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-[#4a3b42]">Pesan #6</h3>
+                            <p class="text-xs text-[#8d7782] mt-1">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-crown text-2xl mb-3 text-white/90"></i>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                "Terima kasih sudah jadi 'cimuppp all' kesayanganku. Ayo kita buat lebih banyak kenangan manis bareng-bareng!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FOOTER & TOMBOL PELUK LAGI -->
+        <footer class="text-center space-y-6 pb-10">
+            <div class="inline-block bg-white/70 backdrop-blur-sm px-6 py-4 rounded-2xl border border-pastelPink/60 shadow-sm">
+                <p class="text-sm text-[#6d5962] mb-3">Butuh pelukan virtual lagi hari ini?</p>
+                <button id="hugBtnFooter" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-deepRose text-white font-semibold shadow-md hover:bg-softRose hover:scale-105 active:scale-95 transition-all">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Kirim Hujan Hati Lagi!</span>
+                </button>
+            </div>
+            
+            <p class="text-xs text-[#8d7782] font-medium">
+                Dibuat dengan sepenuh hati untuk <span class="text-deepRose font-bold">cimuppp all</span> • 24 Desember 2026
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Notification Toast (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/95 text-deepRose px-6 py-3 rounded-full shadow-xl border border-pastelPink font-bold text-sm flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i class="fa-solid fa-heart heartbeat"></i>
+        <span>Peluk hangat terkirim buat cimuppp all!</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. LIVE TIMER SEJAK 24 DESEMBER 2026
+        // Menggunakan zona waktu lokal (24 Des 2026 00:00:00)
+        const startDate = new Date("2026-12-24T00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            if (difference < 0) {
+                document.getElementById("days").innerText = "0";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 2. KATA SEMANGAT ACAK
+        const quotes = [
+            "Semangat ya hari ini, cimuppp all! Apa pun yang lagi kamu kerjain sekarang, aku yakin kamu pasti bisa. Jangan lupa istirahat dan minum air putih yang cukup!",
+            "Kalau hari ini terasa berat, ingat ya kamu nggak pernah sendirian. Aku selalu di sini siap dengerin cerita kamu kapan pun.",
+            "Jangan lupa tersenyum hari ini! Senyum kamu itu obat paling ampuh buat bikin hariku ikut cerah.",
+            "Kamu hebat banget udah bertahan dan berjuang sejauh ini. Aku bangga banget sama kamu, cimuppp all!",
+            "Capek itu wajar kok, istirahat sebentar nggak apa-apa. Habis itu kita lanjut lagi pelan-pelan ya.",
+            "Makan yang teratur ya sayang, jangan sampai telat makan gara-gara sibuk. Kesehatan kamu nomor satu!",
+            "Setiap langkah kecil yang kamu ambil hari ini tetap sebuah kemajuan. Terus maju ya, aku selalu dukung kamu!"
+        ];
+
+        const quoteText = document.getElementById("quoteText");
+        const newQuoteBtn = document.getElementById("newQuoteBtn");
+        let lastQuoteIndex = 0;
+
+        newQuoteBtn.addEventListener("click", () => {
+            quoteText.style.opacity = 0;
+            setTimeout(() => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * quotes.length);
+                } while (randomIndex === lastQuoteIndex && quotes.length > 1);
+                
+                lastQuoteIndex = randomIndex;
+                quoteText.innerText = `"${quotes[randomIndex]}"`;
+                quoteText.style.opacity = 1;
+            }, 300);
+        });
+
+        // 3. EFEK HUJAN HATI & TOAST (KIRIM PELUK)
+        const toast = document.getElementById("toast");
+        let toastTimeout;
+
+        function triggerHeartRain() {
+            const icons = ['❤️', '💖', '💗', '💕', '🌸', '🤍', '🤗'];
+            const count = 35;
+
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("div");
+                heart.classList.add("confetti-heart");
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 20 + 18) + "px";
+                heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                heart.style.animationDelay = (Math.random() * 0.5) + "s";
+                
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 4500);
+            }
+
+            // Tampilkan toast notifikasi
+            toast.style.opacity = "1";
+            toast.style.transform = "translate(-50%, -10px)";
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translate(-50%, 0)";
+            }, 3000);
+        }
+
+        document.getElementById("hugBtnHero").addEventListener("click", triggerHeartRain);
+        document.getElementById("hugBtnFooter").addEventListener("click", triggerHeartRain);
+
+        // 4. ANIMASI HATI MELAYANG DI BACKGROUND
+        const bgHeartsContainer = document.getElementById("bgHearts");
+        function createBgHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement("i");
+                heart.className = "fa-solid fa-heart bg-heart";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.fontSize = (Math.random() * 22 + 12) + "px";
+                heart.style.animationDuration = (Math.random() * 10 + 10) + "s";
+                heart.style.animationDelay = (Math.random() * 10) + "s";
+                bgHeartsContainer.appendChild(heart);
+            }
+        }
+        createBgHearts();
+
+        // 5. ANIMASI FADE-IN SAAT SCROLL
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(".fade-in-section").forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+```
